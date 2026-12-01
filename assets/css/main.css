@@ -651,9 +651,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .section-head__cta {
   margin-top: 20px;
 }
-/* Single centered button closing a card grid */
-.grid-cta { margin-top: 40px; text-align: center; }
-
 /* Signs CTA with extra top spacing when used as a services closer */
 .signs__cta--spaced { margin-top: 50px; }
 
@@ -1406,6 +1403,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* Centered variant: text stacked over the button, both centered */
 .cta-inline--center { flex-direction: column; justify-content: center; text-align: center; gap: 20px; }
 .cta-inline--center .cta-inline__text { max-width: 780px; }
+/* Links inside the green banner: white + underline, matching the green cta-band */
+.cta-inline__text a,
+.cta-inline__sub a {
+  color: var(--color-white); font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+  transition: color var(--transition-base);
+}
+.cta-inline__text a:hover,
+.cta-inline__sub a:hover { color: var(--color-primary); }
 .cta-inline__sub { margin: 8px 0 0; max-width: 640px; color: var(--color-white); font-size: 14px; font-weight: 500; line-height: 1.55; opacity: 0.94; }
 
 /* Feature variant — bold two-column green callout boxes with larger icons */
