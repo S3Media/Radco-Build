@@ -193,7 +193,28 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 /* ---------- 7. INTRO ---------- */
 .intro { padding: 40px 0; background: var(--color-white); }
+.intro--cream { background: var(--color-cream); }
 .intro__grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
+/* Media variant: text column with a framed image alongside it */
+.intro__grid--media { gap: 44px; align-items: center; }
+.intro__figure { position: relative; }
+.intro__figure img {
+  position: relative; z-index: 2; display: block; width: 100%; height: auto;
+  border: 6px solid var(--color-white); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+/* Cool border: an offset green frame peeking from the bottom-left behind the photo */
+.intro__figure::before {
+  content: ""; position: absolute; z-index: 1;
+  top: 20px; right: 20px; bottom: -18px; left: -18px;
+  border: 3px solid var(--color-accent); border-radius: var(--radius-lg);
+}
+/* ...and a soft blue block offset to the top-right for depth */
+.intro__figure::after {
+  content: ""; position: absolute; z-index: 0;
+  top: -16px; right: -16px; width: 70px; height: 70px;
+  background: rgba(31, 111, 178, 0.14); border-radius: 14px;
+}
 .intro__content p {
   margin-bottom: 18px; color: var(--color-text-muted);
   font-size: 15px; line-height: 1.85;
@@ -1380,6 +1401,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--color-white);
 }
 .cta-inline .btn { flex-shrink: 0; }
+/* Centered variant: text stacked over the button, both centered */
+.cta-inline--center { flex-direction: column; justify-content: center; text-align: center; gap: 20px; }
+.cta-inline--center .cta-inline__text { max-width: 780px; }
 .cta-inline__sub { margin: 8px 0 0; max-width: 640px; color: var(--color-white); font-size: 14px; font-weight: 500; line-height: 1.55; opacity: 0.94; }
 
 /* Feature variant — bold two-column green callout boxes with larger icons */
