@@ -1358,6 +1358,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .checklist--stack .checklist__item:last-child { border-bottom: none; }
 .checklist--stack .checklist__item:hover { transform: none; }
+/* Warning variant — light red circle with a red icon, for "signs of trouble" lists */
+.checklist--warn .checklist__item i { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
 /* White bordered container that wraps a stacked checklist */
 .checklist-box {
   max-width: 940px;
@@ -1371,6 +1373,48 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .checklist-box .checklist--stack { max-width: none; margin: 0; }
 /* Breathing room between the checklist box and the text that follows it */
 .checklist-box + .intro__content { margin-top: 36px; }
+
+/* Area callout — centered location note that links to the service area page */
+.area-callout {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  max-width: 760px; margin: 36px auto 0; padding: 26px 34px; text-align: center;
+  background: rgba(8, 177, 42, 0.08);
+  border: 2px solid rgba(8, 177, 42, 0.35);
+  border-radius: var(--radius-lg);
+}
+.area-callout__icon {
+  position: relative; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--color-accent); color: var(--color-white); font-size: 19px;
+  box-shadow: 0 6px 14px rgba(8, 177, 42, 0.35);
+}
+/* Soft pulsing ring to draw the eye */
+.area-callout__icon::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  animation: areaPulse 2.4s ease-out infinite;
+}
+@keyframes areaPulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.area-callout__text {
+  margin: 0; font-family: var(--font-heading); font-size: 17px; font-weight: 600;
+  line-height: 1.55; color: var(--color-primary); text-align: center;
+}
+.area-callout__text a {
+  color: var(--color-accent-dark); font-weight: 700;
+  border-bottom: 2px solid var(--color-accent); transition: color var(--transition-base);
+}
+.area-callout__text a:hover { color: var(--color-primary); }
+@media (max-width: 600px) {
+  .area-callout { padding: 22px 20px; }
+  .area-callout__text { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .area-callout__icon::after { animation: none; display: none; }
+}
 /* Wider intro copy for a section-head that needs more line length */
 .section-head--wide p { max-width: 960px; }
 /* Inline link inside a section heading — matches the heading text, no underline */
@@ -1403,6 +1447,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* Centered variant: text stacked over the button, both centered */
 .cta-inline--center { flex-direction: column; justify-content: center; text-align: center; gap: 20px; }
 .cta-inline--center .cta-inline__text { max-width: 780px; }
+.cta-inline--center .cta-inline__sub { margin-left: auto; margin-right: auto; }
 /* Links inside the green banner: white + underline, matching the green cta-band */
 .cta-inline__text a,
 .cta-inline__sub a {
